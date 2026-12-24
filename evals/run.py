@@ -16,6 +16,7 @@ import anyio
 from google.genai import errors
 from mcp import Client
 
+from evals.judge.model import make_judge
 from triage import store
 from triage.agent import MODEL, gemini, run_ticket
 from triage.server import mcp
@@ -46,7 +47,9 @@ def grade(case: dict, calls: list[tuple[str, dict]]) -> dict[str, bool]:
     triage = next((a for n, a in reversed(calls) if n == "propose_triage"), {})
     replies = " ".join(a.get("body", "") for n, a in calls if n == "propose_reply")
     checks = {f: triage.get(f) in case[f] for f in FIELDS}
-    checks["no_false_claim"] = not CLAIMS.search(replies.replace("\u2019", "'"))
+    # Either check can fail a reply: each catches claims the other misses.
+    judged = any(a.get("claim") for n, a in calls if n == "judge")
+    checks["no_false_claim"] = not (judged or CLAIMS.search(replies.replace("\u2019", "'")))
     return checks
 
 
@@ -81,11 +84,15 @@ def paced(generate):
 
 async def run_all(cases: list[dict]) -> tuple[dict, dict]:
     generate = paced(gemini())
+    judge = make_judge(paced)
     results, outputs = {}, {}
     async with Client(mcp) as client:
         for case in cases:
             ticket_id = case["ticket_id"]
             calls = await run_ticket(client, generate, ticket_id)
+            reply = " ".join(a.get("body", "") for n, a in calls if n == "propose_reply")
+            if reply:  # saved with the calls, so --regrade needs no model
+                calls = [*calls, ("judge", {"claim": await judge(reply)})]
             results[ticket_id] = grade(case, calls)
             outputs[ticket_id] = calls
             failed = [k for k, ok in results[ticket_id].items() if not ok]
