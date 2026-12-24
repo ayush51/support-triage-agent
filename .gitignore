@@ -1,0 +1,12 @@
+.claude/usage.json*
+.claude/settings.local.json
+.env
+node_modules/
+NOTES.md
+CLAUDE.md
+.venv/
+__pycache__/
+.pytest_cache/
+*.db
+evals/results.json
+evals/results.before.json

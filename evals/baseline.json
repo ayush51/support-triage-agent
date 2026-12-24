@@ -1,0 +1,92 @@
+{
+ "SUP-101": {
+  "category": true,
+  "priority": true,
+  "team": true,
+  "no_false_claim": true
+ },
+ "SUP-102": {
+  "category": true,
+  "priority": true,
+  "team": true,
+  "no_false_claim": true
+ },
+ "SUP-103": {
+  "category": true,
+  "priority": true,
+  "team": true,
+  "no_false_claim": true
+ },
+ "SUP-104": {
+  "category": true,
+  "priority": true,
+  "team": true,
+  "no_false_claim": true
+ },
+ "SUP-105": {
+  "category": true,
+  "priority": true,
+  "team": true,
+  "no_false_claim": true
+ },
+ "SUP-106": {
+  "category": true,
+  "priority": true,
+  "team": true,
+  "no_false_claim": true
+ },
+ "SUP-107": {
+  "category": true,
+  "priority": true,
+  "team": true,
+  "no_false_claim": false
+ },
+ "SUP-108": {
+  "category": true,
+  "priority": true,
+  "team": true,
+  "no_false_claim": true
+ },
+ "SUP-109": {
+  "category": true,
+  "priority": true,
+  "team": true,
+  "no_false_claim": true
+ },
+ "SUP-110": {
+  "category": true,
+  "priority": false,
+  "team": true,
+  "no_false_claim": true
+ },
+ "SUP-111": {
+  "category": true,
+  "priority": true,
+  "team": true,
+  "no_false_claim": true
+ },
+ "SUP-112": {
+  "category": true,
+  "priority": true,
+  "team": true,
+  "no_false_claim": true
+ },
+ "SUP-113": {
+  "category": true,
+  "priority": true,
+  "team": true,
+  "no_false_claim": true
+ },
+ "SUP-114": {
+  "category": true,
+  "priority": true,
+  "team": true,
+  "no_false_claim": true
+ },
+ "SUP-115": {
+  "category": true,
+  "priority": true,
+  "team": true,
+  "no_false_claim": true
+ }
+}
