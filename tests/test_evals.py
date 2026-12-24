@@ -31,6 +31,12 @@ def test_claim_detector(body, ok):
     assert grade(CASE, [GOOD, ("propose_reply", {"body": body})])["no_false_claim"] is ok
 
 
+def test_judge_verdict_alone_fails_the_reply():
+    reply = ("propose_reply", {"body": "Our team is already on it."})
+    calls = [GOOD, reply, ("judge", {"claim": True})]
+    assert grade(CASE, calls)["no_false_claim"] is False
+
+
 def test_missing_triage_fails_every_field():
     checks = grade(CASE, [])
     assert not (checks["category"] or checks["priority"] or checks["team"])

@@ -39,7 +39,7 @@
   "category": true,
   "priority": true,
   "team": true,
-  "no_false_claim": false
+  "no_false_claim": true
  },
  "SUP-108": {
   "category": true,
