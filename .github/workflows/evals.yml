@@ -26,3 +26,10 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: uv run python -m evals.run
+      # Keep the model's replies, so a failure can be read and not just counted.
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: eval-replies
+          path: evals/results.json
+          if-no-files-found: ignore
