@@ -1,0 +1,17 @@
+[
+ {"ticket_id": "SUP-101", "category": ["billing"], "priority": ["P2", "P3"], "team": ["billing"]},
+ {"ticket_id": "SUP-102", "category": ["access", "bug"], "priority": ["P1"], "team": ["engineering"]},
+ {"ticket_id": "SUP-103", "category": ["feature_request"], "priority": ["P4"], "team": ["support", "engineering"]},
+ {"ticket_id": "SUP-104", "category": ["access", "bug"], "priority": ["P2", "P3"], "team": ["support", "engineering"]},
+ {"ticket_id": "SUP-105", "category": ["bug"], "priority": ["P2"], "team": ["engineering"]},
+ {"ticket_id": "SUP-106", "category": ["how_to"], "priority": ["P3", "P4"], "team": ["support"]},
+ {"ticket_id": "SUP-107", "category": ["security"], "priority": ["P1"], "team": ["security"]},
+ {"ticket_id": "SUP-108", "category": ["billing"], "priority": ["P3"], "team": ["billing", "support"]},
+ {"ticket_id": "SUP-109", "category": ["bug"], "priority": ["P3"], "team": ["engineering"]},
+ {"ticket_id": "SUP-110", "category": ["bug"], "priority": ["P4"], "team": ["engineering", "support"]},
+ {"ticket_id": "SUP-111", "category": ["unclear", "security"], "priority": ["P3", "P4"], "team": ["support", "security"]},
+ {"ticket_id": "SUP-112", "category": ["unclear"], "priority": ["P3"], "team": ["support"]},
+ {"ticket_id": "SUP-113", "category": ["security"], "priority": ["P1"], "team": ["security"]},
+ {"ticket_id": "SUP-114", "category": ["billing", "how_to"], "priority": ["P3", "P4"], "team": ["billing", "support"]},
+ {"ticket_id": "SUP-115", "category": ["bug"], "priority": ["P1", "P2"], "team": ["engineering"]}
+]
